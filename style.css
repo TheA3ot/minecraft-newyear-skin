@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root{
+    --default-color-border: rgba(72, 72, 72, 0.5);
+    --default-color-back: rgb(29, 29, 29);
+}
+
+html,
+body{
+    height: 100%;
+}
+
+body{
+    display: flex;
+    background-color: var(--default-color-back);
+    justify-content: center;
+    align-items: center;
+    transition: all 1s;
+}
+.cont{
+    background-color: rgba(68, 74, 77, 0);
+    border-radius: 10px;
+    flex-direction: row;
+    padding: 15px;
+    width: 800px;
+    height: 800px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    transition: all ease 0.15s;
+}
+.cont.error{
+    animation: error 0.3s ease infinite;
+}
+
+@keyframes error{
+    0%{
+        transform: translateX(-20px);
+    }
+    50%{
+        transform: translateX(20px);
+    }
+    100%{
+        transform: translateX(-20px);
+    }
+}
+
+
+.file-drop{
+    background-color: rgb(38, 38, 38);
+    border: solid var(--default-color-border) 1px;
+    border-radius: 30%;
+    width: 100%;
+    height: 100%;
+    transition: all 0.14s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Press Start 2P", system-ui;
+    font-size: 30px;
+}
+
+.file-drop.filehover{
+    transform: scale(1.2);
+    border-radius: 50%;
+    background-color: rgb(53, 53, 53);
+    color: rgb(74, 74, 74);
+    border: rgb(35, 35, 35) 3px solid;
+}
+.dnd_icon{
+    width: 300px;
+}
