@@ -35,6 +35,8 @@ file_drop_element.addEventListener("drop", (e)=>{
             skin_w = skin_img.naturalWidth;
             if (skin_h == 64 && skin_w == 64){
                 edit_skin(skin, skin_img)
+            }else{
+                call_error(container)
             }
             URL.revokeObjectURL(skin_url);
         }

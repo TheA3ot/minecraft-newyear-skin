@@ -1,74 +1,107 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-:root{
-    --default-color-border: rgba(72, 72, 72, 0.5);
-    --default-color-back: rgb(29, 29, 29);
+:root {
+  --bg-main: #18181b;
+  --bg-card: #242429;
+  --bg-card-hover: #2e2e36;
+  --border-default: rgba(161, 161, 170, 0.25);
+  --border-hover: #60a5fa;
+  --border-error: #ef4444;
+  --text-main: #e4e4e7;
+  --text-muted: #a1a1aa;
 }
 
-html,
-body{
-    height: 100%;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-    display: flex;
-    background-color: var(--default-color-back);
-    justify-content: center;
-    align-items: center;
-    transition: all 1s;
-}
-.cont{
-    background-color: rgba(68, 74, 77, 0);
-    border-radius: 10px;
-    flex-direction: row;
-    padding: 15px;
-    width: 800px;
-    height: 800px;
-    display: flex;
-    gap: 5px;
-    justify-content: center;
-    align-items: center;
-    transition: all ease 0.15s;
-}
-.cont.error{
-    animation: error 0.3s ease infinite;
+html, body {
+  height: 100%;
+  overflow: hidden;
 }
 
-@keyframes error{
-    0%{
-        transform: translateX(-20px);
-    }
-    50%{
-        transform: translateX(20px);
-    }
-    100%{
-        transform: translateX(-20px);
-    }
+body {
+  display: flex;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(circle at center, #222227 0%, var(--bg-main) 100%);
+  justify-content: center;
+  align-items: center;
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  color: var(--text-main);
 }
 
-
-.file-drop{
-    background-color: rgb(38, 38, 38);
-    border: solid var(--default-color-border) 1px;
-    border-radius: 30%;
-    width: 100%;
-    height: 100%;
-    transition: all 0.14s;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-family: "Press Start 2P", system-ui;
-    font-size: 30px;
+.cont {
+  width: min(90vw, 550px);
+  height: min(90vw, 550px);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.file-drop.filehover{
-    transform: scale(1.2);
-    border-radius: 50%;
-    background-color: rgb(53, 53, 53);
-    color: rgb(74, 74, 74);
-    border: rgb(35, 35, 35) 3px solid;
+.file-drop {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-card);
+  border: 3px dashed var(--border-default);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+  font-size: clamp(14px, 2.5vw, 20px);
+  line-height: 1.6;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  /* Плавная пружинистая анимация */
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.dnd_icon{
-    width: 300px;
+
+.file-drop:hover {
+  border-color: rgba(161, 161, 170, 0.5);
+  color: var(--text-main);
+}
+
+.file-drop.filehover {
+  transform: scale(1.06);
+  border-style: solid;
+  border-color: var(--border-hover);
+  background-color: var(--bg-card-hover);
+  color: var(--text-main);
+  box-shadow: 0 0 35px rgba(96, 165, 250, 0.25);
+}
+
+.dnd_icon {
+  width: 45%;
+  max-width: 180px;
+  height: auto;
+  image-rendering: pixelated; 
+  opacity: 0.85;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+.file-drop.filehover .dnd_icon {
+  transform: scale(1.1) translateY(-5px);
+  opacity: 1;
+}
+
+.cont.error {
+  animation: error 0.4s ease-in-out;
+}
+
+.cont.error .file-drop {
+  border-color: var(--border-error);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.25);
+}
+
+@keyframes error {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-12px); }
+  40%, 80% { transform: translateX(12px); }
 }
